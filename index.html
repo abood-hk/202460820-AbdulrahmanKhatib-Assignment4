@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio of Abdulrahman Khatib"
+    />
+    <title>Abdulrahman Khatib | Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a class="logo" href="#about">AK.</a>
+
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#github">GitHub</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          class="theme-button"
+          type="button"
+          aria-pressed="false"
+        >
+          Dark mode
+        </button>
+      </div>
+      <p id="theme-status" class="container theme-status" role="status" hidden></p>
+    </header>
+
+    <main>
+      <section id="about" class="hero section">
+        <div class="container hero-content">
+          <div>
+            <p id="greeting" class="eyebrow">Welcome to my portfolio</p>
+            <h1>Building simple ideas into useful digital experiences.</h1>
+            <p class="hero-text">
+              I am Abdulrahman Khatib, a Computer Science student at KFUPM. I
+              enjoy creating clean, responsive websites that are easy to use and
+              understand.
+            </p>
+
+            <div class="hero-buttons">
+              <a class="button" href="#projects">View my projects</a>
+              <a class="button button-secondary" href="#contact">Contact me</a>
+            </div>
+          </div>
+
+          <div class="profile-card" aria-label="Profile placeholder">
+            <span>AK</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <p class="eyebrow">My work</p>
+          <h2>Projects</h2>
+          <p class="section-intro">
+            Here are two projects that demonstrate my interest in design,
+            development, and problem-solving.
+          </p>
+          <div class="project-controls">
+            <div class="project-search">
+              <label for="search">Search projects</label>
+              <div class="project-search-field">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <input
+                  type="search"
+                  id="search"
+                  placeholder="Search by project title..."
+                  aria-controls="project-list"
+                />
+              </div>
+            </div>
+            <div class="project-sort">
+              <label for="sort">Sort projects</label>
+              <select id="sort" aria-controls="project-list">
+                <option value="az">Title: A–Z</option>
+                <option value="za">Title: Z–A</option>
+              </select>
+            </div>
+          </div>
+          <div id="project-list" class="project-grid">
+            <p id="no-results" class="search-empty" role="status" hidden>
+              No projects found. Try another title or clear the search.
+            </p>
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/images/NotesAPI.webp"
+                  alt="Screenshot of the Note API project"
+                  width="1440"
+                  height="715"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-content">
+                <h3>Note API</h3>
+                <p>
+                  A simple website where users can write, edit, retrieve, and
+                  delete notes.
+                </p>
+                <span class="project-tag">
+                  HTML · MongoDB · CSS · EJS · JavaScript
+                </span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/images/Bookly.webp"
+                  alt="Screenshot of the Bookly project"
+                  width="1440"
+                  height="713"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-content">
+                <h3>Book Library</h3>
+                <p>
+                  A book library website where users can search for books, add
+                  them to favourites, and write reviews.
+                </p>
+                <span class="project-tag">
+                  TypeScript · React · MongoDB · Tailwind
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="github" class="section">
+        <div class="container">
+          <p class="eyebrow">From GitHub</p>
+          <h2>Selected repositories</h2>
+          <p class="section-intro">
+            Live details for Note API, Bookly, Contact Book, and my HTTP Server
+            in C, loaded directly from GitHub.
+          </p>
+          <a class="button button-secondary" href="https://github.com/abood-hk">
+            View all repositories
+          </a>
+          <p id="github-status" class="github-status" role="status"></p>
+          <button id="github-retry" class="theme-button" type="button" hidden>
+            Try again
+          </button>
+          <div id="github-list" class="project-grid"></div>
+          <noscript>
+            <p class="github-status">
+              Enable JavaScript to load repositories, or visit my GitHub profile
+              using the link above.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="container contact-content">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Contact Me</h2>
+            <p id="contact-help">
+              Try this contact form to check your message details. This is a
+              demonstration: messages are validated here but are not sent.
+            </p>
+          </div>
+
+          <form
+            id="contact-form"
+            class="contact-form"
+            aria-describedby="contact-help"
+          >
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button class="button" type="submit">Validate message</button>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          &copy; <span id="current-year"></span> Abdulrahman Khatib. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
