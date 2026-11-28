@@ -4,7 +4,8 @@
   --text: #172033;
   --muted-text: #64748b;
   --primary: #2563eb;
-  --primary-dark: #1d4ed8;
+  --button-background: #2563eb;
+  --button-hover: #1d4ed8;
   --border: #e2e8f0;
   --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
@@ -15,7 +16,6 @@ body.dark {
   --text: #f8fafc;
   --muted-text: #cbd5e1;
   --primary: #60a5fa;
-  --primary-dark: #93c5fd;
   --border: #334155;
   --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
@@ -170,7 +170,7 @@ h3 {
 }
 
 .button {
-  background: var(--primary);
+  background: var(--button-background);
   border: 2px solid var(--primary);
   border-radius: 8px;
   color: white;
@@ -184,8 +184,7 @@ h3 {
 }
 
 .button:hover {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
+  background: var(--button-hover);
   transform: translateY(-2px);
 }
 
@@ -215,28 +214,32 @@ h3 {
   align-items: end;
   display: grid;
   gap: 20px;
-  grid-template-columns: minmax(0, 480px) 180px;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
   margin-top: 28px;
 }
 
-.project-search label,
-.project-sort label {
+.project-controls label {
   display: block;
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
-.project-search-field {
-  align-items: center;
+.project-search-field,
+.project-controls select {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow);
+  min-height: 56px;
+  padding: 14px 16px;
+}
+
+.project-search-field {
+  align-items: center;
   color: var(--muted-text);
   display: flex;
   gap: 12px;
-  padding: 14px 16px;
   transition: border-color 0.2s ease;
 }
 
@@ -270,31 +273,26 @@ h3 {
   opacity: 1;
 }
 
-.project-sort select {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
+.project-controls select {
   color: var(--text);
   cursor: pointer;
   font: inherit;
-  padding: 14px 16px;
   width: 100%;
 }
 
 body.dark .project-search input,
-body.dark .project-sort select {
+body.dark .project-controls select {
   color-scheme: dark;
 }
 
-.search-empty {
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: 12px;
+.project-feedback {
+  align-items: center;
   color: var(--muted-text);
-  grid-column: 1 / -1;
-  padding: 24px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 16px;
 }
 
 .project-grid {
@@ -335,10 +333,25 @@ body.dark .project-sort select {
   margin-bottom: 18px;
 }
 
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  list-style: none;
+  margin-bottom: 14px;
+}
+
 .project-tag {
   color: var(--primary);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.project-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .github-status {
@@ -372,10 +385,12 @@ body.dark .project-sort select {
   color: var(--muted-text);
 }
 
-.contact-form {
+.contact-form fieldset:not([hidden]) {
+  border: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .contact-form label {
@@ -400,8 +415,8 @@ body.dark .project-sort select {
   outline: 2px solid var(--primary);
 }
 
-.form-status {
-  color: var(--primary) !important;
+.contact-form .form-status {
+  color: var(--primary);
   font-weight: 700;
 }
 

@@ -3,15 +3,19 @@ const themeStatus = document.getElementById("theme-status");
 const body = document.body;
 const greeting = document.getElementById("greeting");
 const contactForm = document.getElementById("contact-form");
+const contactFields = document.getElementById("contact-fields");
+const contactUnavailable = document.getElementById("contact-unavailable");
 const nameInput = document.getElementById("name");
 const messageInput = document.getElementById("message");
 const formStatus = document.getElementById("form-status");
 const currentYear = document.getElementById("current-year");
+const projectExplorer = document.getElementById("project-explorer");
 const search = document.getElementById("search");
+const technologyFilter = document.getElementById("technology");
 const projectSort = document.getElementById("sort");
+const clearFilters = document.getElementById("clear-filters");
 const projectsContainer = document.getElementById("project-list");
-const headings = projectsContainer.querySelectorAll("h3");
-const noResults = document.getElementById("no-results");
+const projectStatus = document.getElementById("project-status");
 const githubList = document.getElementById("github-list");
 const githubStatus = document.getElementById("github-status");
 const githubRetry = document.getElementById("github-retry");
@@ -91,47 +95,84 @@ function clearFormStatus() {
 contactForm.addEventListener("input", clearFormStatus);
 contactForm.addEventListener("invalid", clearFormStatus, true);
 
+// Only make the demo usable once its no-send submit handler is in place.
+contactFields.disabled = false;
+contactFields.hidden = false;
+contactUnavailable.hidden = true;
+
 // Display the current year in the footer.
 currentYear.textContent = new Date().getFullYear();
 
-// Filter project titles and show feedback when every card is hidden.
-search.addEventListener("input", () => {
+// Use the displayed tags as the source of truth for the technology filter.
+const projects = Array.from(
+  projectsContainer.querySelectorAll(".project-card"),
+  (card) => ({
+    card,
+    title: card.querySelector("h3").textContent.trim(),
+    technologies: Array.from(
+      card.querySelectorAll(".project-tag"),
+      (tag) => tag.textContent.trim(),
+    ),
+  }),
+);
+const technologies = [
+  ...new Set(projects.flatMap((project) => project.technologies)),
+];
+technologies.sort((first, second) => first.localeCompare(second));
+
+technologies.forEach((technology) => {
+  technologyFilter.add(new Option(technology, technology));
+});
+
+// A card must match both the title query and the selected technology.
+function filterProjects() {
   const query = search.value.trim().toLowerCase();
-  let hiddenProjects = 0;
+  const technology = technologyFilter.value;
+  let visibleCount = 0;
 
-  headings.forEach((head) => {
-    const card = head.closest(".project-card");
+  projects.forEach((project) => {
+    const matchesTitle = project.title.toLowerCase().includes(query);
+    const matchesTechnology =
+      technology === "" || project.technologies.includes(technology);
+    const matches = matchesTitle && matchesTechnology;
+    project.card.hidden = !matches;
 
-    if (!head.textContent.toLowerCase().includes(query)) {
-      card.hidden = true;
-      hiddenProjects++;
-    } else {
-      card.hidden = false;
+    if (matches) {
+      visibleCount++;
     }
   });
 
-  noResults.hidden = hiddenProjects !== headings.length;
-});
+  projectStatus.textContent =
+    visibleCount === 0
+      ? "No projects match. Try another title or clear the filters."
+      : `Showing ${visibleCount} of ${projects.length} projects.`;
+}
 
-// Move the existing cards into title order without changing search visibility.
+// Reorder the existing cards without changing which ones are visible.
 function sortProjects() {
-  const sortedHeadings = Array.from(headings);
-
-  sortedHeadings.sort((first, second) =>
-    first.textContent.localeCompare(second.textContent),
+  const direction = projectSort.value === "za" ? -1 : 1;
+  const sortedProjects = [...projects].sort(
+    (first, second) => direction * first.title.localeCompare(second.title),
   );
 
-  if (projectSort.value === "za") {
-    sortedHeadings.reverse();
-  }
-
-  sortedHeadings.forEach((heading) => {
-    projectsContainer.append(heading.closest(".project-card"));
+  sortedProjects.forEach((project) => {
+    projectsContainer.append(project.card);
   });
 }
 
+search.addEventListener("input", filterProjects);
+technologyFilter.addEventListener("change", filterProjects);
 projectSort.addEventListener("change", sortProjects);
+clearFilters.addEventListener("click", () => {
+  search.value = "";
+  technologyFilter.value = "";
+  filterProjects();
+  search.focus();
+});
+
 sortProjects();
+projectExplorer.hidden = false;
+filterProjects();
 
 // Load the selected projects instead of the latest assignments.
 async function loadRepositories() {

@@ -39,11 +39,11 @@
         <div class="container hero-content">
           <div>
             <p id="greeting" class="eyebrow">Welcome to my portfolio</p>
-            <h1>Building simple ideas into useful digital experiences.</h1>
+            <h1>I build web apps and explore how servers work.</h1>
             <p class="hero-text">
-              I am Abdulrahman Khatib, a Computer Science student at KFUPM. I
-              enjoy creating clean, responsive websites that are easy to use and
-              understand.
+              I'm Abdulrahman Khatib, a Computer Science student at KFUPM. My
+              projects range from React interfaces and REST APIs to an HTTP
+              server written in C.
             </p>
 
             <div class="hero-buttons">
@@ -52,7 +52,7 @@
             </div>
           </div>
 
-          <div class="profile-card" aria-label="Profile placeholder">
+          <div class="profile-card" aria-hidden="true">
             <span>AK</span>
           </div>
         </div>
@@ -63,47 +63,153 @@
           <p class="eyebrow">My work</p>
           <h2>Projects</h2>
           <p class="section-intro">
-            Here are two projects that demonstrate my interest in design,
-            development, and problem-solving.
+            Explore four projects across web development and systems
+            programming. Each card explains a technical challenge and links to
+            the source.
           </p>
-          <div class="project-controls">
-            <div class="project-search">
-              <label for="search">Search projects</label>
-              <div class="project-search-field">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <circle cx="10.5" cy="10.5" r="6.5" />
-                  <path d="m16 16 4.5 4.5" />
-                </svg>
-                <input
-                  type="search"
-                  id="search"
-                  placeholder="Search by project title..."
-                  aria-controls="project-list"
-                />
+          <div id="project-explorer" hidden>
+            <div class="project-controls">
+              <div class="project-search">
+                <label for="search">Search projects</label>
+                <div class="project-search-field">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="10.5" cy="10.5" r="6.5" />
+                    <path d="m16 16 4.5 4.5" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="search"
+                    placeholder="Search by project title..."
+                    aria-controls="project-list"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="technology">Filter by technology</label>
+                <select id="technology" aria-controls="project-list">
+                  <option value="">All technologies</option>
+                </select>
+              </div>
+              <div>
+                <label for="sort">Sort projects</label>
+                <select id="sort" aria-controls="project-list">
+                  <option value="az">Title: A–Z</option>
+                  <option value="za">Title: Z–A</option>
+                </select>
               </div>
             </div>
-            <div class="project-sort">
-              <label for="sort">Sort projects</label>
-              <select id="sort" aria-controls="project-list">
-                <option value="az">Title: A–Z</option>
-                <option value="za">Title: Z–A</option>
-              </select>
+            <div class="project-feedback">
+              <p id="project-status" role="status"></p>
+              <button
+                id="clear-filters"
+                class="theme-button"
+                type="button"
+                aria-controls="project-list"
+              >
+                Clear filters
+              </button>
             </div>
           </div>
           <div id="project-list" class="project-grid">
-            <p id="no-results" class="search-empty" role="status" hidden>
-              No projects found. Try another title or clear the search.
-            </p>
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/images/Bookly.webp"
+                  alt="Screenshot of the Bookly project"
+                  width="1440"
+                  height="713"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-content">
+                <h3>Book Library (Bookly)</h3>
+                <p>
+                  A web app for discovering books, saving favourites, and
+                  writing reviews.
+                </p>
+                <p>
+                  <strong>Technical focus:</strong> Combining book discovery
+                  through Open Library with user accounts, favourites, and
+                  reviews in a React interface.
+                </p>
+                <ul class="project-technologies">
+                  <li class="project-tag">TypeScript</li>
+                  <li class="project-tag">React</li>
+                  <li class="project-tag">Express</li>
+                  <li class="project-tag">MongoDB</li>
+                  <li class="project-tag">Redis</li>
+                  <li class="project-tag">Tailwind CSS</li>
+                </ul>
+                <a
+                  class="project-link"
+                  href="https://github.com/abood-hk/Book-Library"
+                >
+                  Bookly source on GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-content">
+                <h3>Contact Book</h3>
+                <p>
+                  A web app and REST API for adding, viewing, editing, and
+                  deleting contacts.
+                </p>
+                <p>
+                  <strong>Technical focus:</strong> Validating contact input
+                  before it reaches MongoDB and handling errors in one place.
+                </p>
+                <ul class="project-technologies">
+                  <li class="project-tag">TypeScript</li>
+                  <li class="project-tag">JavaScript</li>
+                  <li class="project-tag">Express</li>
+                  <li class="project-tag">MongoDB</li>
+                  <li class="project-tag">EJS</li>
+                </ul>
+                <a
+                  class="project-link"
+                  href="https://github.com/abood-hk/Contact-Book"
+                >
+                  Contact Book source on GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-content">
+                <h3>HTTP Server in C</h3>
+                <p>A small HTTP server that serves static HTML and CSS files.</p>
+                <p>
+                  <strong>Technical focus:</strong> Using Linux sockets and
+                  <code>poll()</code> to handle multiple connections and write
+                  HTTP responses without a web framework.
+                </p>
+                <ul class="project-technologies">
+                  <li class="project-tag">C</li>
+                  <li class="project-tag">Linux sockets</li>
+                </ul>
+                <a
+                  class="project-link"
+                  href="https://github.com/abood-hk/HTTP-Server"
+                >
+                  HTTP Server source on GitHub
+                </a>
+              </div>
+            </article>
+
             <article class="project-card">
               <div class="project-image">
                 <img
@@ -118,37 +224,24 @@
 
               <div class="project-content">
                 <h3>Note API</h3>
+                <p>A web app and REST API for creating and managing notes.</p>
                 <p>
-                  A simple website where users can write, edit, retrieve, and
-                  delete notes.
+                  <strong>Technical focus:</strong> Connecting an interactive
+                  notes interface to Express routes and storing notes in
+                  MongoDB.
                 </p>
-                <span class="project-tag">
-                  HTML · MongoDB · CSS · EJS · JavaScript
-                </span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-image">
-                <img
-                  src="assets/images/Bookly.webp"
-                  alt="Screenshot of the Bookly project"
-                  width="1440"
-                  height="713"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="project-content">
-                <h3>Book Library</h3>
-                <p>
-                  A book library website where users can search for books, add
-                  them to favourites, and write reviews.
-                </p>
-                <span class="project-tag">
-                  TypeScript · React · MongoDB · Tailwind
-                </span>
+                <ul class="project-technologies">
+                  <li class="project-tag">JavaScript</li>
+                  <li class="project-tag">Express</li>
+                  <li class="project-tag">MongoDB</li>
+                  <li class="project-tag">EJS</li>
+                </ul>
+                <a
+                  class="project-link"
+                  href="https://github.com/abood-hk/notesAPI"
+                >
+                  Note API source on GitHub
+                </a>
               </div>
             </article>
           </div>
@@ -196,17 +289,23 @@
             class="contact-form"
             aria-describedby="contact-help"
           >
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required />
+            <p id="contact-unavailable">
+              The demo form is unavailable. Enable JavaScript and reload the
+              page to try it.
+            </p>
+            <fieldset id="contact-fields" hidden disabled>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
 
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
 
-            <button class="button" type="submit">Validate message</button>
-            <p id="form-status" class="form-status" aria-live="polite"></p>
+              <button class="button" type="submit">Validate message</button>
+              <p id="form-status" class="form-status" aria-live="polite"></p>
+            </fieldset>
           </form>
         </div>
       </section>
