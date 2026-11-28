@@ -6,10 +6,9 @@ A responsive portfolio for sharing my work in web development and systems
 programming. It showcases Book Library (Bookly), Contact Book, HTTP Server in C,
 and Note API.
 
-[GitHub repository](https://github.com/abood-hk/202460820-AbdulrahmanKhatib-assignment4)
+**[Open the live portfolio](https://abood-hk.github.io/202460820-AbdulrahmanKhatib-Assignment4/)**
+· [GitHub repository](https://github.com/abood-hk/202460820-AbdulrahmanKhatib-Assignment4)
 · [Deployment instructions](docs/technical-documentation.md#deployment)
-
-**Live site:** GitHub Pages deployment is pending.
 
 ## What's new in Assignment 4
 
@@ -65,20 +64,38 @@ controls, and an internet connection is needed for the live GitHub section.
 ├── docs/
 │   ├── ai-usage-report.md
 │   └── technical-documentation.md
+├── presentation/
+│   ├── slides.pdf
+│   └── VideoDemo.webm
 ├── README.md
 └── .gitignore
 ```
 
+## Presentation
+
+- [Presentation slides (PDF)](presentation/slides.pdf)
+- [Recorded demo (WebM, 6:09)](presentation/VideoDemo.webm)
+
+The slides cover the project explorer, the site's architecture, the contrast
+fix, and the limitations of the contact form.
+
 ## Verification and AI assistance
 
-The Assignment 4 changes were checked in Firefox 158.0 across phone, tablet,
-and desktop viewport sizes, including the live GitHub API, simulated API
-failure and retry, filter combinations, and form behaviour with JavaScript
-disabled. See the [technical documentation](docs/technical-documentation.md)
-for the results and remaining cross-browser checks.
+The Assignment 4 changes were checked in Firefox 158.0 at phone, tablet,
+and desktop widths. Checks covered the live GitHub API, simulated failure
+and retry, filter combinations, and the form with JavaScript disabled.
+The student also reported completing final testing. See the
+[technical documentation](docs/technical-documentation.md#verification)
+for the recorded results.
 
 OpenAI GPT-6.2 Sol via OpenCode assisted with planning, coding, verification,
-and documentation. The site reuses AI-assisted work from earlier assignments.
-The [AI usage report](docs/ai-usage-report.md) records this assistance, the
-artifacts, and the required declaration. The AI evidence ZIP is submitted
-separately on Blackboard.
+documentation, and the presentation slides. The site reuses AI-assisted work
+from earlier assignments. The [AI usage report](docs/ai-usage-report.md)
+records this assistance and the required declaration.
+
+## Submission
+
+Submit the public repository link and
+`202460820-AbdulrahmanKhatib-assignment4-ai-evidence.zip` on Blackboard.
+Submit the recording through the course's presentation instructions. The
+evidence ZIP is kept outside Git.

@@ -99,23 +99,20 @@ Assistant-run checks on **2026-11-28** used Firefox 158.0. They included:
 | Theme and layout             | Dark mode survived reload. The page used the expected layouts at 320px, 390px, 768px, and 1440px with no horizontal overflow.                                                                               |
 | Static assets and references | Both screenshots decoded at their declared sizes. JavaScript syntax, local paths, labels, and ARIA references were checked.                                                                                 |
 
-For the final review, test the same flows personally in Firefox and Chrome
-or Edge, including keyboard navigation in both themes. Recheck the deployed
-site on a narrow and wide viewport and run a mobile Lighthouse audit. Record
-the browser, viewport or device, date, and actual results. The Firefox
-checks above do not establish support for other browsers or devices.
+The student reported completing final testing. The table records the
+assistant-run Firefox checks; detailed browser and device results from the
+student's separate run were not supplied.
 
 ## Deployment
 
-The target is the public
-[Assignment 4 repository](https://github.com/abood-hk/202460820-AbdulrahmanKhatib-assignment4).
-GitHub Pages has not been enabled at the time of this update.
+The portfolio is published on
+[GitHub Pages](https://abood-hk.github.io/202460820-AbdulrahmanKhatib-Assignment4/).
+The source is in the public
+[Assignment 4 repository](https://github.com/abood-hk/202460820-AbdulrahmanKhatib-Assignment4).
 
-1. Push the committed site to the repository's `main` branch. Keep
-   `index.html` in the root and asset paths relative to it.
-2. On GitHub, go to **Settings → Pages**. Choose **Deploy from a branch**,
-   then select `main` and `/ (root)` and save.
-3. Open the published URL shown in **Pages** in a private browser window.
-   Verify that the assets load, project controls work, and the GitHub
-   section and contact demo respond correctly. Add the verified URL to the
-   README.
+To publish this project from a branch, go to **Settings → Pages**, choose
+**Deploy from a branch**, and select `main` and `/ (root)`. Keep `index.html`
+in the root and asset URLs relative to it so they resolve under the
+repository's GitHub Pages path. After a change is pushed, check that the
+published site shows the update and that the assets and interactive
+controls still work.
